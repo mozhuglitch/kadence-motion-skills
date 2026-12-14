@@ -1,60 +1,65 @@
 # Kadence Motion Skills (`product-motion-film` v3)
 
-A modular AI agent skill pack for directing, storyboarding, and rendering modern product launch films, SaaS explainers, UI choreography walkthroughs, and 9:16 vertical motion reels in **HyperFrames**, **Remotion**, or **EffectCraft**.
+Paket skill modular untuk mengarahkan, menyusun storyboard, dan merender video promo produk, *explainer* SaaS, *UI choreography*, serta *reels* vertikal 9:16 langsung dalam kode (**HyperFrames**, **Remotion**, atau **EffectCraft**).
 
-Includes the **Product Motion Film v3** master director skill, **8 standalone slash-command styles (`/pmf-*`)**, **4 rendered 1080p sample videos** in [`samples/`](./samples/), and a full source demo project in [`examples/pulseframe-preview-ad/`](./examples/pulseframe-preview-ad/).
+* **Grafik gerak & UI interaktif berbasis kode** — HTML/CSS/SVG + GSAP (`HyperFrames`) atau React TSX (`Remotion`), lengkap dengan *3D perspective wall*, *rack-focus*, *zero-cut UI morph*, *circular iris portal*, dan *slot-drum odometer*.
+* **8 style siap pakai lewat slash command (`/pmf-*`)** — diracik dari analisis *frame-by-frame* 17 film referensi modern (SaaS launch, paper essay, continuous UI, Swiss grid, 3D flyover, viral 9:16, dan monochrome match-cut).
+* **Desain suara terukur & beat-locked** — SFX multi-lane yang sinkron tepat pada aksi visual dan campuran backsound di tingkat kenyaringan standar platform (`-14 LUFS`, `0` clipping).
+* **Multi-rasio siap produksi** — mendukung `16:9`, `9:16`, dan `5:4` dengan *QA checklist* pra-render (`Frame 0 hook`, batas keterbacaan tipografi `≥ 28 px`, dan audit *cut-boundary*).
 
 ---
 
-## Sample Showcase (`samples/`)
+## Contoh
 
-Watch the rendered outputs generated using these skills:
+Semua video di bawah ini dirender menggunakan skill di repositori ini. Klik gambar atau tautan di bawahnya untuk menonton sample MP4.
 
-| Sample Video | Product / Concept | Specs | Styles & Techniques Demonstrated |
+| Pulseframe — SaaS Launch (`24s · Audio`) | Discord — V3 Showcase (`15s · Audio`) |
+| :---: | :---: |
+| [![Pulseframe Preview](./samples/thumbs/pulseframe.jpg)](./samples/pulseframe-v3-preview.mp4) | [![Discord V3 Showcase](./samples/thumbs/discord.jpg)](./samples/discord-pmf-v3-showcase.mp4) |
+| [Tonton Video (`2.65 MB`)](./samples/pulseframe-v3-preview.mp4) · [Source](./examples/pulseframe-preview-ad/) | [Tonton Video (`4.94 MB`)](./samples/discord-pmf-v3-showcase.mp4) |
+
+| KANIMEKU — Platform Streaming (`30s · Audio`) | Jadwalin — Bot Mabar Discord (`15s`) |
+| :---: | :---: |
+| [![KANIMEKU Showcase](./samples/thumbs/kanimeku.jpg)](./samples/kanimeku-showcase.mp4) | [![Jadwalin Bot Ad](./samples/thumbs/bot_ad.jpg)](./samples/bot_ad.mp4) |
+| [Tonton Video (`23.31 MB`)](./samples/kanimeku-showcase.mp4) | [Tonton Video (`1.54 MB`)](./samples/bot_ad.mp4) |
+
+---
+
+## Daftar Skill & Slash Command (`/`)
+
+Salin folder di dalam [`skills/`](./skills/) ke direktori skill runtime kamu (`~/.gemini/config/skills/` atau `.agents/skills/`). Setiap folder otomatis aktif sebagai slash command `/<nama-skill>`.
+
+| Slash Command | Fokus Style | Cocok Untuk | Rasio & FPS |
 |---|---|---|---|
-| [`samples/pulseframe-v3-preview.mp4`](./samples/pulseframe-v3-preview.mp4) | **Pulseframe** *(full source in [`examples/pulseframe-preview-ad/`](./examples/pulseframe-preview-ad/))* | `1920×1080` · `30fps` · `24.0s` · `2.65 MB` · Audio | 3D tilted log wall + rack-focus, zero-cut auto-triage morph, circular iris portal, daylight 40/60 split, slot-drum + `1,240,000` glow spline, CC0 BGM + 13 SFX lanes |
-| [`samples/discord-pmf-v3-showcase.mp4`](./samples/discord-pmf-v3-showcase.mp4) | **Discord** *(Talk. Stream. Hang out.)* | `1920×1080` · `30fps` · `15.0s` · `4.94 MB` · Audio | Editorial serif-italic prompt hook, 60fps stream + soundboard UI capture, circular green iris portal, warm paper contrast flip + lavender highlighter sweep, desktop-to-mobile handoff |
-| [`samples/kanimeku-showcase.mp4`](./samples/kanimeku-showcase.mp4) | **KANIMEKU** *(Anime Streaming)* | `1920×1080` · `30fps` · `30.0s` · `23.31 MB` · Audio | Angled dark poster wall, 40/60 live search, `01:31` skip-intro macro, auto-failover server node routing, daylight WIB schedule polarity flip, cross-device watch-party sync |
-| [`samples/bot_ad.mp4`](./samples/bot_ad.mp4) | **Jadwalin** *(Discord Mabar Bot)* | `1920×1080` · `30fps` · `15.0s` · `1.54 MB` | Warm paper grid + floating chat bubbles, dark 40/60 `/jadwal` bot command live RSVP UI, `92%` attendance bar chart, cursor-clicked Discord CTA |
+| `/product-motion-film` | Master V3 Director & Router | Routing brief, 7-beat narrative spine, kurva timing, QA checklist | `16:9` / `9:16` / `5:4` |
+| `/pmf-dark-cinema-launch` | Dark Cinema Hardware × Serif | DevTools, platform AI, peluncuran produk hardware-to-cloud | `16:9` · `30/60fps` |
+| `/pmf-editorial-paper-essay` | Warm Alabaster Paper & Data | Rilis model AI, benchmark essay, narasi founder | `16:9` · `30/60fps` |
+| `/pmf-clean-saas-split` | 40/60 Live UI & Diagrams | Promo SaaS B2B, marketplace, ad-tech & iklan properti | `16:9` · `30/60fps` |
+| `/pmf-continuous-ui-choreography` | Zero-Cut Morph & MCP Flow | Workflow SaaS, demo prompt-to-output AI agent, UI *frosted glass* | `16:9` · `30/60fps` |
+| `/pmf-swiss-grid-kinetic` | Graph Grid & Brand Slams | Infrastruktur FinTech, API verifikasi, manifesto 9:16 kontras tinggi | `9:16` / `16:9` · `25/30fps` |
+| `/pmf-3d-showcase-flyover` | 3D Planar DoF Flyover | Website builder, design system, galeri template | `5:4` / `16:9` · `60fps` |
+| `/pmf-viral-social-reel` | 9:16 Kinetic Social Essay | Hook & montase cepat TikTok / Reels / Shorts | `9:16` · `30fps` |
+| `/pmf-monochrome-matchcut-film` | 24fps Monochrome Match-Cut | Manifesto brand minimalis & animasi puitis hitam-putih | `16:9` · `24fps` |
 
 ---
 
-## Included Skills & Slash Commands
-
-Copy any or all folders inside [`skills/`](./skills/) into your agent runtime's skills directory (for example `~/.gemini/config/skills/` or `<your-project>/.agents/skills/`). Each skill automatically exposes `/<skill-name>` as a slash command.
-
-| Slash Command | Focus | Ideal For | Aspect & FPS |
-|---|---|---|---|
-| `/product-motion-film` | Master V3 Director & Router | Routing briefs, 7-beat narrative spine, timing curves, QA checklist | `16:9` / `9:16` / `5:4` |
-| `/pmf-dark-cinema-launch` | Dark Cinema Hardware × Serif | DevTools, AI platforms, hardware-to-cloud launches | `16:9` · `30/60fps` |
-| `/pmf-editorial-paper-essay` | Warm Alabaster Paper & Data | AI model releases, benchmark essays, founder narratives | `16:9` · `30/60fps` |
-| `/pmf-clean-saas-split` | 40/60 Live UI & Diagrams | B2B SaaS promos, marketplaces, ad-tech & property ads | `16:9` · `30/60fps` |
-| `/pmf-continuous-ui-choreography` | Zero-Cut Morph & MCP Flow | Workflow SaaS, AI agent prompt-to-output demos, frosted glass UI | `16:9` · `30/60fps` |
-| `/pmf-swiss-grid-kinetic` | Graph Grid & Brand Slams | FinTech infra, verification APIs, high-contrast 9:16 manifestos | `9:16` / `16:9` · `25/30fps` |
-| `/pmf-3d-showcase-flyover` | 3D Planar DoF Flyover | Website builders, design systems, template galleries | `5:4` / `16:9` · `60fps` |
-| `/pmf-viral-social-reel` | 9:16 Kinetic Social Essay | TikTok / Reels / Shorts story hooks & rapid montage reels | `9:16` · `30fps` |
-| `/pmf-monochrome-matchcut-film` | 24fps Monochrome Match-Cut | Minimalist brand idents, poetic object-morph shorts | `16:9` · `24fps` |
-
----
-
-## Installation
+## Cara Instalasi
 
 ### Antigravity / Gemini CLI / Cross-Runtime (`.agents/skills`)
 
 ```bash
-# Clone the repo
 git clone https://github.com/mozhuglitch/kadence-motion-skills.git
 
-# Option A: Project-level install (creates /pmf-* and /product-motion-film in your project)
+# Instalasi per-project
 mkdir -p .agents/skills
 cp -r kadence-motion-skills/skills/* .agents/skills/
 
-# Option B: Global install for Antigravity (~/.gemini/config/skills)
+# Atau instalasi global di Antigravity (~/.gemini/config/skills)
 mkdir -p ~/.gemini/config/skills
 cp -r kadence-motion-skills/skills/* ~/.gemini/config/skills/
 ```
 
-On Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
 Copy-Item ".\kadence-motion-skills\skills\*" "$env:USERPROFILE\.gemini\config\skills\" -Recurse -Force
@@ -62,13 +67,13 @@ Copy-Item ".\kadence-motion-skills\skills\*" "$env:USERPROFILE\.gemini\config\sk
 
 ---
 
-## Running the Pulseframe Preview Source Locally
+## Menjalankan Source Demo Pulseframe
 
-See [`examples/pulseframe-preview-ad/README.md`](./examples/pulseframe-preview-ad/README.md) for instructions on attaching the CC0 BGM + HyperFrames SFX assets and previewing or re-rendering with `hyperframes`.
+Lihat [`examples/pulseframe-preview-ad/README.md`](./examples/pulseframe-preview-ad/README.md) untuk langkah menambahkan BGM CC0 + SFX HyperFrames dan merender ulang secara lokal.
 
 ---
 
-## Repository Structure
+## Struktur Repositori
 
 ```text
 kadence-motion-skills/
@@ -76,6 +81,11 @@ kadence-motion-skills/
 ├── LICENSE
 ├── .gitignore
 ├── samples/
+│   ├── thumbs/
+│   │   ├── pulseframe.jpg
+│   │   ├── discord.jpg
+│   │   ├── kanimeku.jpg
+│   │   └── bot_ad.jpg
 │   ├── pulseframe-v3-preview.mp4
 │   ├── discord-pmf-v3-showcase.mp4
 │   ├── kanimeku-showcase.mp4
@@ -87,14 +97,7 @@ kadence-motion-skills/
 │   │       ├── qa-checklist.md
 │   │       ├── shot-recipes.md
 │   │       └── video-breakdown-archive.md
-│   ├── pmf-dark-cinema-launch/SKILL.md
-│   ├── pmf-editorial-paper-essay/SKILL.md
-│   ├── pmf-clean-saas-split/SKILL.md
-│   ├── pmf-continuous-ui-choreography/SKILL.md
-│   ├── pmf-swiss-grid-kinetic/SKILL.md
-│   ├── pmf-3d-showcase-flyover/SKILL.md
-│   ├── pmf-viral-social-reel/SKILL.md
-│   └── pmf-monochrome-matchcut-film/SKILL.md
+│   └── pmf-*/SKILL.md (8 style skills)
 └── examples/
     └── pulseframe-preview-ad/
         ├── README.md
@@ -107,6 +110,6 @@ kadence-motion-skills/
 
 ---
 
-## License
+## Lisensi
 
-Code, skill definitions, and the original demo compositions/renders are released under the [MIT License](./LICENSE). Reference notes in `video-breakdown-archive.md` document publicly observable motion design patterns for educational skill authoring.
+Kode, definisi skill, serta komposisi/render demo orisinal dirilis di bawah [Lisensi MIT](./LICENSE).
