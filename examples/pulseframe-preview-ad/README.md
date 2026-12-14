@@ -4,7 +4,7 @@ A 24-second (`1920×1080`, `30fps`) SaaS launch film built with **HyperFrames** 
 
 ## Rendered Preview
 
-- [`pulseframe-v3-preview.mp4`](./pulseframe-v3-preview.mp4) (`2.7 MB`, H.264 + AAC `-14 LUFS`, `0` clipping)
+- [`../../samples/pulseframe-v3-preview.mp4`](../../samples/pulseframe-v3-preview.mp4) (`2.65 MB`, H.264 + AAC `-14 LUFS`, `0` clipping)
 
 ## Scene & Audio Timeline
 

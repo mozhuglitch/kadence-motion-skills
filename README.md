@@ -2,21 +2,20 @@
 
 A modular AI agent skill pack for directing, storyboarding, and rendering modern product launch films, SaaS explainers, UI choreography walkthroughs, and 9:16 vertical motion reels in **HyperFrames**, **Remotion**, or **EffectCraft**.
 
-Includes the **Product Motion Film v3** master director skill plus **8 standalone slash-command styles (`/pmf-*`)** and a complete rendered **24-second 1080p demo ad** (`examples/pulseframe-preview-ad/`).
+Includes the **Product Motion Film v3** master director skill, **8 standalone slash-command styles (`/pmf-*`)**, **4 rendered 1080p sample videos** in [`samples/`](./samples/), and a full source demo project in [`examples/pulseframe-preview-ad/`](./examples/pulseframe-preview-ad/).
 
 ---
 
-## Preview Demo (`examples/pulseframe-preview-ad/`)
+## Sample Showcase (`samples/`)
 
-Included in [`examples/pulseframe-preview-ad/`](./examples/pulseframe-preview-ad/) is an end-to-end 24.0 s (`1920×1080 @ 30fps`) SaaS launch spot for a fictional release-verification platform (**Pulseframe**) rendered with HyperFrames, beat-locked CC0 background music, and multi-lane UI SFX:
+Watch the rendered outputs generated using these skills:
 
-- **Rendered output:** [`examples/pulseframe-preview-ad/pulseframe-v3-preview.mp4`](./examples/pulseframe-preview-ad/pulseframe-v3-preview.mp4) (`2.7 MB`, H.264 + AAC `-14 LUFS`)
-- **Scenes combined:**
-  1. `0.00–3.68s` (`hook.html`) — 3D tilted log wall + rack-focus drop + serif-italic contrast hook (`/pmf-dark-cinema-launch`)
-  2. `3.68–9.36s` (`morph.html`) — Alert chip split, auto-triage drawer, cursor click, `0/3 → 3/3` verify sweep & circular iris portal (`/pmf-continuous-ui-choreography`)
-  3. `9.36–15.04s` (`split.html`) — `#FAFAFA` daylight polarity flip, 40/60 live UI split, uptime odometer, 4-bar latency chart & bezier packet arc (`/pmf-clean-saas-split`)
-  4. `15.04–18.83s` (`verdict.html`) — Slot-drum verdict (`FAILING → FLAKY → VERIFIED ✓`) + `1,240,000` odometer atop rising glow spline
-  5. `18.83–24.00s` (`endcard.html`) — Vector mark stroke draw + cursor-clicked CTA pill
+| Sample Video | Product / Concept | Specs | Styles & Techniques Demonstrated |
+|---|---|---|---|
+| [`samples/pulseframe-v3-preview.mp4`](./samples/pulseframe-v3-preview.mp4) | **Pulseframe** *(full source in [`examples/pulseframe-preview-ad/`](./examples/pulseframe-preview-ad/))* | `1920×1080` · `30fps` · `24.0s` · `2.65 MB` · Audio | 3D tilted log wall + rack-focus, zero-cut auto-triage morph, circular iris portal, daylight 40/60 split, slot-drum + `1,240,000` glow spline, CC0 BGM + 13 SFX lanes |
+| [`samples/discord-pmf-v3-showcase.mp4`](./samples/discord-pmf-v3-showcase.mp4) | **Discord** *(Talk. Stream. Hang out.)* | `1920×1080` · `30fps` · `15.0s` · `4.94 MB` · Audio | Editorial serif-italic prompt hook, 60fps stream + soundboard UI capture, circular green iris portal, warm paper contrast flip + lavender highlighter sweep, desktop-to-mobile handoff |
+| [`samples/kanimeku-showcase.mp4`](./samples/kanimeku-showcase.mp4) | **KANIMEKU** *(Anime Streaming)* | `1920×1080` · `30fps` · `30.0s` · `23.31 MB` · Audio | Angled dark poster wall, 40/60 live search, `01:31` skip-intro macro, auto-failover server node routing, daylight WIB schedule polarity flip, cross-device watch-party sync |
+| [`samples/bot_ad.mp4`](./samples/bot_ad.mp4) | **Jadwalin** *(Discord Mabar Bot)* | `1920×1080` · `30fps` · `15.0s` · `1.54 MB` | Warm paper grid + floating chat bubbles, dark 40/60 `/jadwal` bot command live RSVP UI, `92%` attendance bar chart, cursor-clicked Discord CTA |
 
 ---
 
@@ -63,7 +62,7 @@ Copy-Item ".\kadence-motion-skills\skills\*" "$env:USERPROFILE\.gemini\config\sk
 
 ---
 
-## Running the Preview Ad Locally
+## Running the Pulseframe Preview Source Locally
 
 See [`examples/pulseframe-preview-ad/README.md`](./examples/pulseframe-preview-ad/README.md) for instructions on attaching the CC0 BGM + HyperFrames SFX assets and previewing or re-rendering with `hyperframes`.
 
@@ -76,6 +75,11 @@ kadence-motion-skills/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── samples/
+│   ├── pulseframe-v3-preview.mp4
+│   ├── discord-pmf-v3-showcase.mp4
+│   ├── kanimeku-showcase.mp4
+│   └── bot_ad.mp4
 ├── skills/
 │   ├── product-motion-film/
 │   │   ├── SKILL.md
@@ -98,12 +102,11 @@ kadence-motion-skills/
         ├── hyperframes.json
         ├── package.json
         ├── compositions/
-        ├── assets/README.md
-        └── pulseframe-v3-preview.mp4
+        └── assets/README.md
 ```
 
 ---
 
 ## License
 
-Code, skill definitions, and the original Pulseframe demo HTML/MP4 are released under the [MIT License](./LICENSE). Reference notes in `video-breakdown-archive.md` document publicly observable motion design patterns for educational skill authoring.
+Code, skill definitions, and the original demo compositions/renders are released under the [MIT License](./LICENSE). Reference notes in `video-breakdown-archive.md` document publicly observable motion design patterns for educational skill authoring.
