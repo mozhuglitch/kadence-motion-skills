@@ -11,17 +11,19 @@ Paket skill modular untuk mengarahkan, menyusun storyboard, dan merender video p
 
 ## Contoh
 
-Semua video di bawah ini dirender menggunakan skill di repositori ini. Klik gambar atau tautan di bawahnya untuk menonton sample MP4.
+Cuplikan alur adegan dari awal sampai akhir durasi untuk hasil render masing-masing sample (file MP4 penuh juga tersedia di folder `samples/`):
 
-| Pulseframe — SaaS Launch (`24s · Audio`) | Discord — V3 Showcase (`15s · Audio`) |
-| :---: | :---: |
-| [![Pulseframe Preview](./samples/thumbs/pulseframe.jpg)](./samples/pulseframe-v3-preview.mp4) | [![Discord V3 Showcase](./samples/thumbs/discord.jpg)](./samples/discord-pmf-v3-showcase.mp4) |
-| [Tonton Video (`2.65 MB`)](./samples/pulseframe-v3-preview.mp4) · [Source](./examples/pulseframe-preview-ad/) | [Tonton Video (`4.94 MB`)](./samples/discord-pmf-v3-showcase.mp4) |
+### 1. Pulseframe — SaaS Launch (`24s · 1080p`)
+![Pulseframe Storyboard](./samples/thumbs/pulseframe.jpg)
 
-| KANIMEKU — Platform Streaming (`30s · Audio`) | Jadwalin — Bot Mabar Discord (`15s`) |
-| :---: | :---: |
-| [![KANIMEKU Showcase](./samples/thumbs/kanimeku.jpg)](./samples/kanimeku-showcase.mp4) | [![Jadwalin Bot Ad](./samples/thumbs/bot_ad.jpg)](./samples/bot_ad.mp4) |
-| [Tonton Video (`23.31 MB`)](./samples/kanimeku-showcase.mp4) | [Tonton Video (`1.54 MB`)](./samples/bot_ad.mp4) |
+### 2. Discord — V3 Showcase (`15s · 1080p`)
+![Discord Storyboard](./samples/thumbs/discord.jpg)
+
+### 3. KANIMEKU — Platform Streaming (`30s · 1080p`)
+![KANIMEKU Storyboard](./samples/thumbs/kanimeku.jpg)
+
+### 4. Jadwalin — Bot Mabar Discord (`15s · 1080p`)
+![Jadwalin Bot Storyboard](./samples/thumbs/bot_ad.jpg)
 
 ---
 
