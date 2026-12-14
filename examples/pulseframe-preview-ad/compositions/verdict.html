@@ -1,0 +1,153 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0a0a0d;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #fafafa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .drum-frame {
+      height: 112px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #141418;
+      border: 1px solid rgba(250, 250, 250, 0.18);
+      padding: 0 46px;
+      margin-bottom: 42px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .drum-track {
+      display: flex;
+      flex-direction: column;
+    }
+    .drum-item {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .odo-wrap {
+      text-align: center;
+      z-index: 4;
+    }
+    .odo-num {
+      font-size: 136px;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.02;
+    }
+    .odo-sub {
+      margin-top: 14px;
+      font-size: 32px;
+      color: #a1a1aa;
+    }
+    .odo-accent {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      color: #22c55e;
+      font-size: 38px;
+    }
+    .spline-bg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 1920px;
+      height: 360px;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="verdict" data-width="1920" data-height="1080">
+    <div id="drum-frame" class="drum-frame" data-layout-allow-overflow>
+      <div id="drum-track" class="drum-track">
+        <div class="drum-item" style="color: #e84a27;">FAILING</div>
+        <div class="drum-item" style="color: #f59e0b;">FLAKY</div>
+        <div class="drum-item" style="color: #22c55e;">VERIFIED ✓</div>
+      </div>
+    </div>
+
+    <div class="odo-wrap">
+      <div id="big-odo" class="odo-num">0</div>
+      <div id="odo-sub" class="odo-sub">
+        synthetic checks <span class="odo-accent">every night.</span>
+      </div>
+    </div>
+
+    <svg class="spline-bg" viewBox="0 0 1920 360" preserveAspectRatio="none" data-layout-ignore>
+      <defs>
+        <linearGradient id="sp-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0B66FF" />
+          <stop offset="100%" stop-color="#22C55E" />
+        </linearGradient>
+      </defs>
+      <path
+        id="glow-spline"
+        d="M 0 330 C 480 325, 920 265, 1360 150 C 1600 85, 1780 42, 1920 24"
+        fill="none"
+        stroke="url(#sp-grad)"
+        stroke-width="6"
+        stroke-dasharray="2200"
+        stroke-dashoffset="2200"
+      />
+    </svg>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#drum-frame",
+      { scale: 0.86, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.4)" },
+      0.04,
+    )
+      .fromTo(
+        "#drum-track",
+        { y: 0, filter: "blur(3px)" },
+        { y: -224, filter: "blur(0px)", duration: 0.62, ease: "expo.out" },
+        0.1,
+      )
+      .fromTo(
+        "#big-odo, #odo-sub",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.38, ease: "expo.out" },
+        0.35,
+      )
+      .fromTo(
+        { n: 42180 },
+        { n: 42180 },
+        {
+          n: 1240000,
+          duration: 2.1,
+          ease: "expo.out",
+          onUpdate: function () {
+            const el = document.getElementById("big-odo");
+            if (el) el.textContent = Math.round(this.targets()[0].n).toLocaleString("en-US");
+          },
+        },
+        0.35,
+      )
+      .fromTo(
+        "#glow-spline",
+        { strokeDashoffset: 2200 },
+        { strokeDashoffset: 0, duration: 2.2, ease: "power2.out" },
+        0.35,
+      )
+      .to("#root", { opacity: 0.15, duration: 0.18, ease: "power3.in" }, 3.58);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["verdict"] = tl;
+  </script>
+</template>

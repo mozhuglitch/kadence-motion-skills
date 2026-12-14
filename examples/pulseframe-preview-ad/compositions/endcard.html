@@ -1,0 +1,129 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0a0a0d;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #fafafa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+    .mark-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .brand-name {
+      font-size: 92px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    .claim {
+      font-size: 36px;
+      color: #a1a1aa;
+      letter-spacing: -0.01em;
+    }
+    .claim-italic {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      color: #fafafa;
+      font-size: 42px;
+    }
+    .cta-pill {
+      margin-top: 12px;
+      padding: 22px 46px;
+      border-radius: 999px;
+      background: #e84a27;
+      color: #fafafa;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 20px 50px rgba(232, 74, 39, 0.35);
+    }
+    #cursor-end {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      z-index: 30;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div class="mark-row">
+      <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+        <rect x="6" y="6" width="76" height="76" rx="20" fill="#141418" stroke="rgba(250,250,250,0.22)" stroke-width="2" />
+        <path
+          id="pulse-path"
+          d="M 18 46 L 32 46 L 40 24 L 49 64 L 58 46 L 70 46"
+          stroke="#E84A27"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="160"
+          stroke-dashoffset="160"
+        />
+      </svg>
+      <div id="brand-name" class="brand-name">Pulseframe</div>
+    </div>
+
+    <div id="claim" class="claim">
+      Releases that <span class="claim-italic">verify themselves.</span>
+    </div>
+
+    <div id="end-cta" class="cta-pill">Start free — pulseframe.dev</div>
+
+    <svg id="cursor-end" viewBox="0 0 36 36" fill="none" data-layout-ignore>
+      <path d="M6 4L29 17L17.5 20.5L13.5 31.5L6 4Z" fill="#FAFAFA" stroke="#0A0A0D" stroke-width="2.4" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#pulse-path",
+      { strokeDashoffset: 160 },
+      { strokeDashoffset: 0, duration: 0.45, ease: "expo.out" },
+      0.06,
+    )
+      .fromTo(
+        "#brand-name",
+        { opacity: 0, x: -24, filter: "blur(6px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out" },
+        0.16,
+      )
+      .fromTo(
+        "#claim",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.34, ease: "expo.out" },
+        0.34,
+      )
+      .fromTo(
+        "#end-cta",
+        { opacity: 0, scale: 0.9, y: 10 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.4)" },
+        0.52,
+      )
+      .fromTo(
+        "#cursor-end",
+        { x: 1380, y: 980, opacity: 0, scale: 1 },
+        { x: 1030, y: 700, opacity: 1, duration: 0.55, ease: "power3.out" },
+        2.05,
+      )
+      .to("#cursor-end", { scale: 0.86, duration: 0.08, ease: "power2.in" }, 2.64)
+      .to("#end-cta", { scale: 0.95, backgroundColor: "#22C55E", color: "#0A0A0D", duration: 0.08 }, 2.64)
+      .to("#cursor-end", { scale: 1, duration: 0.1, ease: "back.out(1.6)" }, 2.72)
+      .to("#end-cta", { scale: 1, duration: 0.18, ease: "expo.out" }, 2.72);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

@@ -1,0 +1,250 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0a0a0d;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #fafafa;
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 0);
+      background-size: 4px 4px;
+    }
+    .wall-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .wall-plane {
+      width: 1700px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      transform: rotateX(18deg) rotateY(-12deg) rotateZ(-8deg) scale(1.12);
+    }
+    .wall-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .log-card {
+      background: #141418;
+      border: 1px solid rgba(250, 250, 250, 0.12);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+    }
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      color: #a1a1aa;
+    }
+    .badge-err {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(232, 74, 39, 0.16);
+      color: #e84a27;
+      border: 1px solid rgba(232, 74, 39, 0.4);
+      font-weight: 700;
+    }
+    .badge-ok {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #22c55e;
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      font-weight: 700;
+    }
+    .log-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #fafafa;
+      margin-bottom: 6px;
+    }
+    .log-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #71717a;
+    }
+    .hero-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      z-index: 5;
+      padding: 0 120px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(20, 20, 24, 0.92);
+      border: 1px solid rgba(250, 250, 250, 0.16);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d4d4d8;
+    }
+    .dot-live {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #e84a27;
+    }
+    .headline {
+      font-size: 112px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      color: #fafafa;
+    }
+    .italic-accent {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 600;
+      color: #e84a27;
+      font-size: 122px;
+      padding-left: 10px;
+    }
+    .subline {
+      font-size: 32px;
+      font-weight: 400;
+      color: #d4d4d8;
+      letter-spacing: -0.01em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="grain" data-layout-ignore></div>
+
+    <div class="wall-stage" data-layout-allow-overflow data-layout-ignore>
+      <div id="wall-plane" class="wall-plane">
+        <div id="col-1" class="wall-col">
+          <div class="log-card">
+            <div class="log-top"><span>prod-edge-04</span><span class="badge-err">502 SPIKE</span></div>
+            <div class="log-title">Auth session handshake</div>
+            <div class="log-meta">+420ms p99 · 11:48 PM</div>
+          </div>
+          <div class="log-card">
+            <div class="log-top"><span>checkout-worker</span><span class="badge-err">TIMEOUT</span></div>
+            <div class="log-title">Webhook retry queue</div>
+            <div class="log-meta">14 dropped jobs · EU-West</div>
+          </div>
+          <div class="log-card">
+            <div class="log-top"><span>billing-cron</span><span class="badge-ok">200 OK</span></div>
+            <div class="log-title">Invoice batch sync</div>
+            <div class="log-meta">19ms · US-East</div>
+          </div>
+        </div>
+
+        <div id="col-2" class="wall-col">
+          <div class="log-card">
+            <div class="log-top"><span>canary-v2.14</span><span class="badge-err">DRIFT</span></div>
+            <div class="log-title">Cache key mismatch</div>
+            <div class="log-meta">0.8% stale hits · Silent</div>
+          </div>
+          <div class="log-card">
+            <div class="log-top"><span>api-gateway</span><span class="badge-err">LATENCY</span></div>
+            <div class="log-title">Token verify cold start</div>
+            <div class="log-meta">p95 612ms · No alert fired</div>
+          </div>
+          <div class="log-card">
+            <div class="log-top"><span>cdn-edge</span><span class="badge-ok">HEALTHY</span></div>
+            <div class="log-title">Static asset purge</div>
+            <div class="log-meta">12ms · Global</div>
+          </div>
+        </div>
+
+        <div id="col-3" class="wall-col">
+          <div class="log-card">
+            <div class="log-top"><span>payments-v3</span><span class="badge-err">STALLED</span></div>
+            <div class="log-title">3DS callback route</div>
+            <div class="log-meta">28 failed carts · 11:51 PM</div>
+          </div>
+          <div class="log-card">
+            <div class="log-top"><span>search-index</span><span class="badge-ok">200 OK</span></div>
+            <div class="log-title">Shard rebalance</div>
+            <div class="log-meta">24ms · Cluster B</div>
+          </div>
+          <div class="log-card">
+            <div class="log-top"><span>auth-proxy</span><span class="badge-err">ERROR</span></div>
+            <div class="log-title">JWT clock skew</div>
+            <div class="log-meta">Region AP-South · Silent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-center">
+      <div id="hook-eyebrow" class="eyebrow">
+        <span class="dot-live"></span>
+        <span>FRIDAY · 11:52 PM</span>
+      </div>
+      <h1 id="hook-title" class="headline">
+        <span class="word">Deployments</span>
+        <span class="word">fail</span>
+        <span id="hook-quietly" class="word italic-accent">Quietly.</span>
+      </h1>
+      <p id="hook-sub" class="subline">Until your customers wake up to broken routes.</p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already shows headline + tilted wall immediately (zero empty frame 0)
+    tl.fromTo("#col-1", { y: 40 }, { y: -90, duration: 3.68, ease: "none" }, 0)
+      .fromTo("#col-2", { y: -60 }, { y: 80, duration: 3.68, ease: "none" }, 0)
+      .fromTo("#col-3", { y: 20 }, { y: -110, duration: 3.68, ease: "none" }, 0)
+      .fromTo(
+        "#wall-plane",
+        { filter: "blur(3px) brightness(0.65)" },
+        { filter: "blur(10px) brightness(0.28)", duration: 0.75, ease: "power2.out" },
+        0.15,
+      )
+      .fromTo(
+        "#hook-title",
+        { scale: 1.03, opacity: 1 },
+        { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" },
+        0,
+      )
+      .fromTo(
+        "#hook-eyebrow",
+        { opacity: 1, y: 0 },
+        { opacity: 1, y: 0, duration: 0.2 },
+        0,
+      )
+      .fromTo(
+        "#hook-sub",
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" },
+        0.45,
+      )
+      // Hold crisp through 3.48s, snappy 0.18s exit right at 3.68s beat drop
+      .to("#hook-eyebrow, #hook-sub", { opacity: 0, y: -10, duration: 0.16, ease: "power3.in" }, 3.48)
+      .to("#hook-title", { scale: 0.94, opacity: 0, duration: 0.18, ease: "power3.in" }, 3.48);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

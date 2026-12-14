@@ -1,0 +1,289 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #fafafa;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      padding: 0 96px;
+      gap: 56px;
+    }
+    .left-col {
+      width: 40%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      align-self: flex-start;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+    .dot-blue {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #0b66ff;
+    }
+    .split-headline {
+      font-size: 76px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      color: #0f172a;
+    }
+    .accent-blue {
+      color: #0b66ff;
+    }
+    .split-sub {
+      font-size: 30px;
+      color: #475569;
+      line-height: 1.35;
+    }
+    .right-col {
+      width: 60%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .saas-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 36px 40px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+    }
+    .metric-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .metric-val {
+      font-size: 68px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a;
+    }
+    .pill-green {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .bars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      align-items: end;
+      height: 220px;
+      padding-top: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 16px;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 10px;
+    }
+    .bar-fill {
+      width: 100%;
+      border-radius: 10px 10px 4px 4px;
+      background: #e2e8f0;
+      transform-origin: bottom center;
+      transform: scaleY(0);
+    }
+    .bar-fill.active {
+      background: #0b66ff;
+    }
+    .bar-lbl {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #64748b;
+    }
+    .loop-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+    }
+    .node-pill {
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .node-pill.live {
+      background: #eff6ff;
+      color: #0b66ff;
+      border: 1px solid #bfdbfe;
+    }
+  </style>
+
+  <div id="root" data-composition-id="split" data-width="1920" data-height="1080">
+    <div class="left-col">
+      <div id="split-eyebrow" class="eyebrow">
+        <span class="dot-blue"></span>
+        <span>LIVE VERIFY</span>
+      </div>
+      <h2 id="split-title" class="split-headline">
+        Every deploy.<br />
+        <span class="accent-blue">Proven live.</span>
+      </h2>
+      <p id="split-sub" class="split-sub">
+        Synthetic canary traces guard every commit before users ever notice.
+      </p>
+    </div>
+
+    <div class="right-col">
+      <div id="saas-card" class="saas-card">
+        <div class="card-top">
+          <div>
+            <div class="metric-label">Verified Uptime · 30d</div>
+            <div id="uptime-num" class="metric-val">99.10%</div>
+          </div>
+          <div class="pill-green">18 ms p99</div>
+        </div>
+
+        <div class="bars-grid">
+          <div class="bar-col">
+            <div id="b1" class="bar-fill" style="height: 150px;"></div>
+            <div class="bar-lbl">v2.2</div>
+          </div>
+          <div class="bar-col">
+            <div id="b2" class="bar-fill" style="height: 120px;"></div>
+            <div class="bar-lbl">v2.3</div>
+          </div>
+          <div class="bar-col">
+            <div id="b3" class="bar-fill" style="height: 88px;"></div>
+            <div class="bar-lbl">v2.4</div>
+          </div>
+          <div class="bar-col">
+            <div id="b4" class="bar-fill active" style="height: 44px;"></div>
+            <div class="bar-lbl" style="color: #0b66ff; font-weight: 700;">v2.5</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="loop-card" class="loop-card">
+        <div class="node-pill">Git Push</div>
+        <svg width="260" height="58" viewBox="0 0 260 58">
+          <path d="M 10 29 Q 130 4 250 29" fill="none" stroke="#0B66FF" stroke-width="3.5" stroke-dasharray="7 7" />
+          <circle id="packet-ring" cx="10" cy="29" r="13" fill="rgba(11,102,255,0.22)" />
+          <circle id="packet-dot" cx="10" cy="29" r="7.5" fill="#0B66FF" />
+        </svg>
+        <div class="node-pill live">Verified Prod</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#split-eyebrow, #split-title, #split-sub",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.42, stagger: 0.1, ease: "expo.out" },
+      0.08,
+    )
+      .fromTo(
+        "#saas-card",
+        { opacity: 0, x: 40 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" },
+        0.18,
+      )
+      .fromTo(
+        "#loop-card",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" },
+        0.4,
+      )
+      .fromTo(
+        ".bar-fill",
+        { scaleY: 0 },
+        { scaleY: 1, duration: 0.65, stagger: 0.1, ease: "expo.out" },
+        0.7,
+      )
+      .fromTo(
+        { v: 99.1 },
+        { v: 99.1 },
+        {
+          v: 99.98,
+          duration: 1.8,
+          ease: "expo.out",
+          onUpdate: function () {
+            const el = document.getElementById("uptime-num");
+            if (el) el.textContent = this.targets()[0].v.toFixed(2) + "%";
+          },
+        },
+        0.7,
+      )
+      .fromTo(
+        { t: 0 },
+        { t: 0 },
+        {
+          t: 1,
+          duration: 2.8,
+          ease: "power1.inOut",
+          onUpdate: function () {
+            const t = this.targets()[0].t;
+            const x = (1 - t) * (1 - t) * 10 + 2 * (1 - t) * t * 130 + t * t * 250;
+            const y = (1 - t) * (1 - t) * 29 + 2 * (1 - t) * t * 4 + t * t * 29;
+            const dot = document.getElementById("packet-dot");
+            const ring = document.getElementById("packet-ring");
+            if (dot) {
+              dot.setAttribute("cx", x.toFixed(1));
+              dot.setAttribute("cy", y.toFixed(1));
+            }
+            if (ring) {
+              ring.setAttribute("cx", x.toFixed(1));
+              ring.setAttribute("cy", y.toFixed(1));
+            }
+          },
+        },
+        1.0,
+      )
+      .to("#root", { opacity: 0.15, duration: 0.16, ease: "power3.in" }, 5.5);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["split"] = tl;
+  </script>
+</template>

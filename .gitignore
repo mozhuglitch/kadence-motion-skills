@@ -1,0 +1,10 @@
+node_modules/
+.hyperframes/
+snapshots/
+snapshots_v2/
+beats/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

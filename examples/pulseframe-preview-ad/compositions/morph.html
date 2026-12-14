@@ -1,0 +1,362 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #111112;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #fafafa;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .chips-row {
+      display: flex;
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+    .alert-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: #1a1a1f;
+      border: 1px solid rgba(250, 250, 250, 0.16);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .chip-tag {
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #f59e0b;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .workspace-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 26px;
+      width: 1440px;
+    }
+    .panel {
+      background: #16161a;
+      border: 1px solid rgba(250, 250, 250, 0.14);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.72);
+    }
+    .panel-main {
+      flex: 1.45;
+    }
+    .panel-drawer {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .panel-title {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .panel-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #f59e0b;
+      font-weight: 700;
+    }
+    .inc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: #1d1d22;
+      border: 1px solid rgba(250, 250, 250, 0.08);
+      margin-bottom: 14px;
+    }
+    .inc-row:last-child {
+      margin-bottom: 0;
+    }
+    .inc-name {
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .inc-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #a1a1aa;
+      margin-top: 4px;
+    }
+    .status-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .drawer-kv {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(250, 250, 250, 0.09);
+      font-size: 28px;
+    }
+    .drawer-kv span:first-child {
+      color: #a1a1aa;
+    }
+    .drawer-kv span:last-child {
+      font-weight: 600;
+    }
+    .cta-btn {
+      margin-top: 24px;
+      width: 100%;
+      padding: 20px 24px;
+      border-radius: 14px;
+      background: #fafafa;
+      color: #0a0a0d;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      border: none;
+    }
+    .progress-wrap {
+      margin-top: 20px;
+    }
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #27272c;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: #22c55e;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .telemetry-strip {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      border-radius: 14px;
+      background: #16161a;
+      border: 1px solid rgba(250, 250, 250, 0.12);
+      width: 1440px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+    }
+    .arc-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .green-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+    #cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      z-index: 30;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+    }
+    #iris-wipe {
+      position: absolute;
+      inset: 0;
+      background: #fafafa;
+      z-index: 40;
+      pointer-events: none;
+      clip-path: circle(0% at 78% 76%);
+    }
+  </style>
+
+  <div id="root" data-composition-id="morph" data-width="1920" data-height="1080">
+    <div id="camera-rig" class="stage">
+      <div class="chips-row">
+        <div class="alert-chip"><span>API +420ms</span><span class="chip-tag">ALERT</span></div>
+        <div class="alert-chip"><span>Auth 502</span><span class="chip-tag">ALERT</span></div>
+        <div class="alert-chip"><span>Checkout</span><span class="chip-tag">ALERT</span></div>
+      </div>
+
+      <div class="workspace-wrap">
+        <div id="panel-main" class="panel panel-main">
+          <div class="panel-head">
+            <div class="panel-title">Incidents · 3</div>
+            <div id="count-badge" class="panel-badge">AUTO-VERIFY 0/3</div>
+          </div>
+
+          <div class="inc-row">
+            <div>
+              <div class="inc-name">api-gateway · Token verify</div>
+              <div class="inc-sub" id="sub-1">420ms · EU-West</div>
+            </div>
+            <div id="st-1-pending" class="status-pill">CHECKING</div>
+          </div>
+
+          <div class="inc-row">
+            <div>
+              <div class="inc-name">auth-proxy · Edge 502</div>
+              <div class="inc-sub" id="sub-2">14 drops · AP-South</div>
+            </div>
+            <div id="st-2-pending" class="status-pill">CHECKING</div>
+          </div>
+
+          <div class="inc-row">
+            <div>
+              <div class="inc-name">payments-v3 · 3DS route</div>
+              <div class="inc-sub" id="sub-3">28 stalled · US-East</div>
+            </div>
+            <div id="st-3-pending" class="status-pill">CHECKING</div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-drawer" class="panel panel-drawer">
+          <div>
+            <div class="panel-head">
+              <div class="panel-title">Auto-triage</div>
+              <div class="panel-badge" style="color: #22c55e;">POLICY ON</div>
+            </div>
+            <div class="drawer-kv"><span>Canary trace</span><span>100% live</span></div>
+            <div class="drawer-kv"><span>Rollback</span><span>Instant</span></div>
+            <div class="drawer-kv"><span>Verify SLA</span><span>&lt; 2.0 sec</span></div>
+          </div>
+          <div id="verify-btn" class="cta-btn">Verify &amp; Rollback</div>
+        </div>
+      </div>
+
+      <div id="telemetry-strip" class="telemetry-strip">
+        <div class="arc-node"><span>EDGE</span><span style="color: #a1a1aa;">→</span><span>CANARY</span><span style="color: #a1a1aa;">→</span><span>PROD</span></div>
+        <div class="arc-node">
+          <span id="latency-num" style="color: #22c55e; font-weight: 700;">420 ms</span>
+          <span style="color: #a1a1aa;">p99</span>
+          <span class="green-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <svg id="cursor" viewBox="0 0 36 36" fill="none" data-layout-ignore>
+      <path d="M6 4L29 17L17.5 20.5L13.5 31.5L6 4Z" fill="#FAFAFA" stroke="#0A0A0D" stroke-width="2.4" stroke-linejoin="round" />
+    </svg>
+
+    <div id="iris-wipe" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      ".alert-chip",
+      { scale: 0.72, opacity: 0, y: 20 },
+      { scale: 1, opacity: 1, y: 0, duration: 0.34, stagger: 0.08, ease: "back.out(1.4)" },
+      0.06,
+    )
+      .fromTo(
+        "#panel-main",
+        { opacity: 0, y: 24, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" },
+        0.32,
+      )
+      .fromTo(
+        "#panel-drawer",
+        { opacity: 0, x: 40 },
+        { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" },
+        0.52,
+      )
+      .fromTo(
+        "#telemetry-strip",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.38, ease: "expo.out" },
+        0.72,
+      )
+      .fromTo(
+        "#cursor",
+        { x: 1740, y: 980, opacity: 0, scale: 1 },
+        { x: 1460, y: 715, opacity: 1, duration: 0.55, ease: "power3.out" },
+        2.32,
+      )
+      .to("#cursor", { scale: 0.85, duration: 0.08, ease: "power2.in" }, 2.90)
+      .to("#verify-btn", { scale: 0.97, backgroundColor: "#22c55e", color: "#0a0a0d", duration: 0.08 }, 2.90)
+      .to("#cursor", { scale: 1, opacity: 0, duration: 0.2, ease: "back.out(1.5)" }, 2.98)
+      .to("#verify-btn", { scale: 1, duration: 0.18, ease: "expo.out" }, 2.98)
+      .to("#progress-fill", { scaleX: 1, duration: 1.55, ease: "power2.inOut" }, 3.05)
+      .to("#st-1-pending", { backgroundColor: "rgba(34,197,94,0.16)", color: "#22c55e", borderColor: "rgba(34,197,94,0.4)", duration: 0.15 }, 3.45)
+      .to("#st-2-pending", { backgroundColor: "rgba(34,197,94,0.16)", color: "#22c55e", borderColor: "rgba(34,197,94,0.4)", duration: 0.15 }, 3.95)
+      .to("#st-3-pending", { backgroundColor: "rgba(34,197,94,0.16)", color: "#22c55e", borderColor: "rgba(34,197,94,0.4)", duration: 0.15 }, 4.45)
+      .fromTo(
+        { p: 0 },
+        { p: 0 },
+        {
+          p: 1,
+          duration: 1.6,
+          ease: "expo.out",
+          onUpdate: function () {
+            const p = this.targets()[0].p;
+            const ms = Math.round(420 - 402 * p);
+            const lat = document.getElementById("latency-num");
+            const badge = document.getElementById("count-badge");
+            const btn = document.getElementById("verify-btn");
+            const s1 = document.getElementById("st-1-pending");
+            const s2 = document.getElementById("st-2-pending");
+            const s3 = document.getElementById("st-3-pending");
+            if (lat) lat.textContent = ms + " ms";
+            const done = p > 0.85 ? 3 : p > 0.55 ? 2 : p > 0.25 ? 1 : 0;
+            if (badge) {
+              badge.textContent = "AUTO-VERIFY " + done + "/3";
+              badge.style.color = done === 3 ? "#22c55e" : "#f59e0b";
+            }
+            if (btn) btn.textContent = done === 3 ? "All 3 Verified ✓" : "Verifying...";
+            if (s1) s1.textContent = p > 0.25 ? "VERIFIED" : "CHECKING";
+            if (s2) s2.textContent = p > 0.55 ? "VERIFIED" : "CHECKING";
+            if (s3) s3.textContent = p > 0.85 ? "VERIFIED" : "CHECKING";
+          },
+        },
+        3.05,
+      )
+      .fromTo(
+        "#iris-wipe",
+        { clipPath: "circle(0% at 78% 76%)" },
+        { clipPath: "circle(155% at 78% 76%)", duration: 0.55, ease: "expo.inOut" },
+        5.12,
+      );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["morph"] = tl;
+  </script>
+</template>
