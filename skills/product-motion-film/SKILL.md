@@ -55,6 +55,18 @@ Land each film in **at least three bands** so it reads as a brand commercial rat
 | **6. Payoff / Scale** | ~23% | Landscape/desktop payoff + ecosystem cards + `OdometerDestination` |
 | **7. Claim & End Card** | ~12–15% | Official mark clapper/lockup + mascot + cursor-clicked CTA (`BuiltEndCard`) |
 
+## Tech Stack & Libraries
+
+| Layer | Tool / Library | Notes |
+| --- | --- | --- |
+| **Motion Engine (Primary)** | **GSAP `3.14.2`** (`gsap.min.js`) | Bundle locally (`assets/gsap.min.js`) inside HTML compositions so headless renders never depend on CDN access |
+| **Composition & Render CLI** | **HyperFrames** (`npx hyperframes@0.10.41`) | `lint`, `check`, `snapshot`, `render --quality delivery` with `data-motion-blur="on"` |
+| **Alt Motion Engine** | **Remotion** (React TSX) | Supported via [references/shot-recipes.md](references/shot-recipes.md) when building React-based video projects |
+| **Vector & FX Assets** | **VectorCraft** & **EffectCraft** (MCP) | Export clean SVG marks/badges and depth/beam plates without rasterizing UI text |
+| **Audio Synthesis** | **Node.js** (built-in ESM `fs`/`path`) | Zero-dependency 48 kHz 16-bit stereo WAV synthesis for BGM & Foley SFX |
+| **Mastering & Muxing** | **FFmpeg** & **FFprobe** | 2-pass `loudnorm` (`-14 LUFS`, `TP <= -1.0 dBTP`, `linear=true`) + `+faststart` |
+| **Video QA Harness** | **Python 3** + **`numpy`** | Required for `scripts/analyze_film.py` (Frame-0 ink, 10 fps motion energy, dead holds, loudness) |
+
 ## End-to-End Tooling & QA Workflow
 
 1. **Audit source & tokens read-only:** Extract exact brand colors, fonts, SVG marks, and real UI structures from the product repo (or `vectorcraft` / `figcraft`). Never mutate the source repo; build the film in a separate workspace.
