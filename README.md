@@ -1,4 +1,4 @@
-# Kadence Motion Skills (`product-motion-film` v3)
+# Kadence Motion Skills (`product-motion-film` v4)
 
 Paket skill modular untuk mengarahkan, menyusun storyboard, dan merender video promo produk, *explainer* SaaS, *UI choreography*, serta *reels* vertikal 9:16 langsung dalam kode (**HyperFrames**, **Remotion**, atau **EffectCraft**).
 

@@ -1,4 +1,4 @@
-﻿# V3 Reference Video Breakdown Archive (17 Unique Films / 18 Files)
+# V3 Reference Video Breakdown Archive (17 Unique Films / 18 Files)
 
 Every video below was probed (`ffprobe`) and visually audited frame-by-frame via timestamped contact sheets and cut-boundary extraction before authoring V3.
 
@@ -8,22 +8,22 @@ Every video below was probed (`ffprobe`) and visually audited frame-by-frame via
 
 | # | File / Source | Brand / Subject | Res · FPS · Dur | Cuts (Avg) | V3 Style Skill |
 |---|---|---|---|---|---|
-| 1 | `video.774f655d.mp4` | Hoplite ("Close the lid.") | 1920×1080 · 60fps · 32.04s | 5 (6.4s) | `/pmf-dark-cinema-launch` |
-| 2 | `play_720p (4).mp4` *(V2 re-analyzed)* | RedShip ("Reddit is a goldmine") | 1280×720 · 30fps · 30.12s | 5 (6.0s) | `/pmf-dark-cinema-launch` |
-| 3 | `video.3ebc4180.mp4` + `play_720p (1).mp4` *(V1/V2 re-analyzed)* | Motionsites 1M ("1M and counting") | 1920×1080 & 1280×720 · 30fps · 54.30s | 10 (5.4s) | `/pmf-dark-cinema-launch` |
-| 4 | `V6BIrdpGFSqAcslODsuq.mp4` | Claude Opus 5 Announcement | 1080×608 · 30fps · 54.83s | 1 (flow) | `/pmf-editorial-paper-essay` |
-| 5 | `1ai8ZXuuXfce4YHzwLwk.mp4` | Alex Hormozi Strategy Essay | 1920×1080 · 30fps · 81.39s | 4 (20.3s) | `/pmf-editorial-paper-essay` |
-| 6 | `play_720p (3).mp4` *(V2 re-analyzed)* | Ren (`n = 1` Trial) | 1280×720 · 60fps · 29.78s | 5 (5.9s) | `/pmf-editorial-paper-essay` |
-| 7 | `WgiixDdqWd6yTZzljiyl.mp4` | Ad Auction Explainer | 1920×1080 · 30fps · 26.86s | 1 (morph) | `/pmf-clean-saas-split` |
-| 8 | `play_720p (2).mp4` *(V2 re-analyzed)* | founder.page | 1280×720 · 60fps · 20.00s | 1 (flow) | `/pmf-clean-saas-split` |
-| 9 | `ads-property-listing-v2.mp4` | Harbour Lane Estates Listing | 1280×720 · 30fps · 25.34s | 4 (6.3s) | `/pmf-clean-saas-split` |
-| 10 | `Gct4a6ylV5tFWv0r313S.mp4` | Ledgerly ("Auto-chase") | 1920×1080 · 30fps · 31.15s | 3 (10.4s) | `/pmf-continuous-ui-choreography` |
-| 11 | `Rn7KNI7ssEB1iBz8VdOR.mp4` | Motion Studio / MotionVid MCP | 1080×608 · 30fps · 32.72s | 18 (1.8s) | `/pmf-continuous-ui-choreography` |
-| 12 | `play_720p.mp4` *(V1/V2 re-analyzed)* | Manus / Frame-by-Frame Side-by-Side | 1280×720 · 59.94fps · 12.10s | 5 (2.4s) | `/pmf-continuous-ui-choreography` |
-| 13 | `video.90d87aa7.mp4` | Lightspark Grid (9:16) | 1080×1920 · 30fps · 23.06s | 8 (2.9s) | `/pmf-swiss-grid-kinetic` |
+| 1 | `D:\FDM Download\video.774f655d.mp4` | Hoplite ("Close the lid.") | 1920×1080 · 60fps · 32.04s | 5 (6.4s) | `/pmf-dark-cinema-launch` |
+| 2 | `D:\FDM Download\play_720p (4).mp4` *(V2 re-analyzed)* | RedShip ("Reddit is a goldmine") | 1280×720 · 30fps · 30.12s | 5 (6.0s) | `/pmf-dark-cinema-launch` |
+| 3 | `D:\FDM Download\video.3ebc4180.mp4` + `play_720p (1).mp4` *(V1/V2 re-analyzed)* | Motionsites 1M ("1M and counting") | 1920×1080 & 1280×720 · 30fps · 54.30s | 10 (5.4s) | `/pmf-dark-cinema-launch` |
+| 4 | `D:\FDM Download\V6BIrdpGFSqAcslODsuq.mp4` | Claude Opus 5 Announcement | 1080×608 · 30fps · 54.83s | 1 (flow) | `/pmf-editorial-paper-essay` |
+| 5 | `D:\FDM Download\1ai8ZXuuXfce4YHzwLwk.mp4` | Alex Hormozi Strategy Essay | 1920×1080 · 30fps · 81.39s | 4 (20.3s) | `/pmf-editorial-paper-essay` |
+| 6 | `D:\FDM Download\play_720p (3).mp4` *(V2 re-analyzed)* | Ren (`n = 1` Trial) | 1280×720 · 60fps · 29.78s | 5 (5.9s) | `/pmf-editorial-paper-essay` |
+| 7 | `D:\FDM Download\WgiixDdqWd6yTZzljiyl.mp4` | Ad Auction Explainer | 1920×1080 · 30fps · 26.86s | 1 (morph) | `/pmf-clean-saas-split` |
+| 8 | `D:\FDM Download\play_720p (2).mp4` *(V2 re-analyzed)* | founder.page | 1280×720 · 60fps · 20.00s | 1 (flow) | `/pmf-clean-saas-split` |
+| 9 | `D:\FDM Download\ads-property-listing-v2.mp4` | Harbour Lane Estates Listing | 1280×720 · 30fps · 25.34s | 4 (6.3s) | `/pmf-clean-saas-split` |
+| 10 | `D:\FDM Download\Gct4a6ylV5tFWv0r313S.mp4` | Ledgerly ("Auto-chase") | 1920×1080 · 30fps · 31.15s | 3 (10.4s) | `/pmf-continuous-ui-choreography` |
+| 11 | `D:\FDM Download\Rn7KNI7ssEB1iBz8VdOR.mp4` | Motion Studio / MotionVid MCP | 1080×608 · 30fps · 32.72s | 18 (1.8s) | `/pmf-continuous-ui-choreography` |
+| 12 | `D:\FDM Download\play_720p.mp4` *(V1/V2 re-analyzed)* | Manus / Frame-by-Frame Side-by-Side | 1280×720 · 59.94fps · 12.10s | 5 (2.4s) | `/pmf-continuous-ui-choreography` |
+| 13 | `D:\FDM Download\video.90d87aa7.mp4` | Lightspark Grid (9:16) | 1080×1920 · 30fps · 23.06s | 8 (2.9s) | `/pmf-swiss-grid-kinetic` |
 | 14 | `https://youtu.be/6TDYJqoNsGU` | Dexatel Verify | 1920×1080 · 25fps · 22.04s | 5 (4.4s) | `/pmf-swiss-grid-kinetic` |
-| 15 | `video.c1c2a37f.mp4` | Opus 5.5 3D Showcase | 1440×1152 · 60fps · 14.55s | 6 (2.4s) | `/pmf-3d-showcase-flyover` |
-| 16 | `v23iy7mT1yi6pV8TLYHV.mp4` | MotionVid.ai Viral Essay (9:16) | 608×1080 · 30fps · 116.33s | 45 (2.6s) | `/pmf-viral-social-reel` |
+| 15 | `D:\FDM Download\video.c1c2a37f.mp4` | Opus 5.5 3D Showcase | 1440×1152 · 60fps · 14.55s | 6 (2.4s) | `/pmf-3d-showcase-flyover` |
+| 16 | `D:\FDM Download\v23iy7mT1yi6pV8TLYHV.mp4` | MotionVid.ai Viral Essay (9:16) | 608×1080 · 30fps · 116.33s | 45 (2.6s) | `/pmf-viral-social-reel` |
 | 17 | `https://youtu.be/Q_ROGVLc4TA` | `,comma` by Play Nice | 1920×1080 · 24fps · 25.42s | 11 (2.3s) | `/pmf-monochrome-matchcut-film` |
 
 ---
